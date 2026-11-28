@@ -1,0 +1,1 @@
+Export retail_shop_db from MySQL Workbench and place the reviewed SQL export in this folder.
