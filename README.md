@@ -1,92 +1,127 @@
-# Retail Sales Intelligence Dashboard
+# Retail Sales Intelligence Dashboard 📊
 
-A Java + MySQL + HTML dashboard for exploring retail sales data.
+A data-driven Retail Sales Intelligence Dashboard built using Java, MySQL, HTML, Tailwind CSS and Chart.js.
 
-## Features
+This project analyzes retail sales data and presents business insights through interactive visualizations.
 
-The dashboard requests data from five Java API endpoints and displays:
-- Monthly revenue trends
-- Revenue by customer age segment
-- Gross revenue compared with net profit by category
-- Sales grouped into salary/payroll periods
-- Customer segments using an RFM-style grouping
+## 🚀 Features
 
-## Technology
+- **Monthly Revenue Analysis:** Track monthly sales performance.
+- **Customer Demographics:** Analyze revenue across customer age groups.
+- **Financial Performance:** Compare gross revenue and net profit across product categories.
+- **Payroll Behavior:** Explore customer purchasing patterns during different periods of the month.
+- **RFM Customer Segmentation:** Group customers based on purchasing frequency and spending.
 
-- Java (`com.sun.net.httpserver` and JDBC)
-- MySQL
-- HTML and Tailwind CSS
-- Chart.js
+## 🛠️ Technologies Used
 
-## Project structure
+| Technology | Purpose |
+|---|---|
+| Java | Backend development |
+| MySQL | Database management |
+| JDBC | Java-MySQL connectivity |
+| HTML | Frontend structure |
+| Tailwind CSS | UI styling |
+| Chart.js | Data visualization |
+
+## 📁 Project Structure
 
 ```text
 retail-sales-intelligence/
+│
 ├── Server.java
 ├── index.html
+├── README.md
+├── .gitignore
+│
 ├── lib/
 │   └── mysql-connector-j-9.6.0.jar
+│
 ├── database/
-│   └── (put your exported retail_shop_db.sql file here)
-├── screenshots/
-└── README.md
+│   └── retail_shop_db.sql
+│
+└── screenshots/
 ```
 
-## Important database setup
+## 📈 Analytics & SQL Operations
 
-This repository does not yet contain the database export. Export your local
-`retail_shop_db` database from MySQL Workbench and save it as:
+The dashboard provides five analytical sections:
 
-`database/retail_shop_db.sql`
+1. Monthly Revenue Trends
+2. Customer Age Demographics
+3. Category Revenue and Profit Analysis
+4. Payroll Period Sales Behavior
+5. RFM Customer Segmentation
 
-Before sharing the SQL file publicly, check it for personal or confidential data.
+## ⚙️ Installation & Setup
 
-## Run locally (Windows PowerShell)
+### Requirements
 
-1. Install a JDK and MySQL.
-2. Create/import the `retail_shop_db` database in MySQL.
-3. Open PowerShell in this project folder.
-4. Set your MySQL password for this terminal session:
+- Java JDK
+- MySQL Server
+- MySQL Workbench
+- MySQL Connector/J
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/MAKZ-byte/retail-sales-intelligence.git
+```
+
+### 2. Import the database
+
+Import `database/retail_shop_db.sql` into MySQL Workbench.
+
+Note: The current SQL export contains the database structure only. You will need compatible sample data to see analytics results.
+
+### 3. Configure database credentials
+
+Set your environment variables in Windows PowerShell:
 
 ```powershell
 $env:DB_USER = "root"
-$env:DB_PASSWORD = "YOUR_LOCAL_MYSQL_PASSWORD"
+$env:DB_PASSWORD = "YOUR_MYSQL_PASSWORD"
 ```
 
-5. Compile the Java server:
+### 4. Compile the Java application
 
 ```powershell
 javac -cp ".;lib/mysql-connector-j-9.6.0.jar" Server.java
 ```
 
-6. Start the server:
+### 5. Run the application
 
 ```powershell
 java -cp ".;lib/mysql-connector-j-9.6.0.jar" Server
 ```
 
-7. Open `http://localhost:8080` in your browser.
+### 6. Open the dashboard
 
-Keep the terminal window running while using the dashboard.
+Visit:
 
-## API endpoints
+http://localhost:8080
 
-| Endpoint | Purpose |
+## 🔌 API Endpoints
+
+| Endpoint | Description |
 |---|---|
 | `/api/analytics/monthly-trends` | Monthly revenue |
-| `/api/analytics/age-demographics` | Revenue by age segment |
-| `/api/analytics/category-margins` | Revenue and net profit by category |
-| `/api/analytics/payroll-behavior` | Sales by payroll period |
-| `/api/analytics/rfm-segments` | Customer segment counts |
+| `/api/analytics/age-demographics` | Customer age analysis |
+| `/api/analytics/payroll-behavior` | Payroll period analysis |
+| `/api/analytics/category-margins` | Revenue and profit |
+| `/api/analytics/rfm-segments` | Customer segmentation |
 
-## Security
+## 🔐 Security
 
-- Database credentials are read from environment variables.
-- Never commit passwords, private data, or local configuration files.
-- The dashboard uses local API endpoints; it is not a hosted public website.
+- Database credentials are configured using environment variables.
+- Never commit passwords or sensitive database information.
+- Review database exports before publishing them.
 
-## Project status
+## 👩‍💻 Author
 
-The Java backend and HTML dashboard source are included. The database export
-and screenshots still need to be added. Test the application locally after
-importing the database before describing it as fully deployable.
+**MAKZ-byte**
+
+GitHub: https://github.com/MAKZ-byte
+
+---
+
+*Developed as a Retail Sales Intelligence and Business Analytics project.*
